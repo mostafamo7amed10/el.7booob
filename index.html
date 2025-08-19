@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>أعمال إيد درشك</title>
+<style>
+  :root{
+    --bg1:#130019; --bg2:#2b0040; --bg3:#0b1a3b; --bg4:#400018;
+    --btn1:#ffd1dc; --btn1-text:#1a1a1a;
+    --btn2:#1f1235; --btn2-text:#ffffff;
+    --btn3:#2d132c; --btn3-text:#ffffff;
+    --btn4:#ffe6f2; --btn4-text:#1a1a1a;
+    --overlay: rgba(0,0,0,.6);
+    --card: rgba(255,255,255,.08);
+    --card-border: rgba(255,255,255,.15);
+    --shadow: 0 10px 30px rgba(0,0,0,.45);
+    --radius: 18px;
+    --speed: 22s;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100svh; color:#fff; font-family: "Tajawal", system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+    background: linear-gradient(120deg, var(--bg1), var(--bg2), var(--bg3), var(--bg4), var(--bg2));
+    background-size: 300% 300%;
+    animation: flow var(--speed) ease-in-out infinite alternate;
+    display:flex; align-items:center; justify-content:center; padding:24px;
+  }
+  @keyframes flow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+
+  .container{
+    width:min(900px, 100%);
+    backdrop-filter: blur(8px);
+  }
+
+  .panel{
+    background: var(--card);
+    border:1px solid var(--card-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: clamp(18px, 3.2vw, 28px);
+  }
+
+  h1,h2,h3{margin:0 0 .6em}
+  h1{font-size:clamp(26px, 4.5vw, 40px); letter-spacing:.3px}
+  p{line-height:1.9; margin:0 0 1em}
+
+  .center{ text-align:center }
+  .spacer{ height:18px }
+  .grid{
+    display:grid; gap:14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width:560px){ .grid{grid-template-columns: 1fr} }
+
+  .btn{
+    display:block; width:100%;
+    border-radius: var(--radius);
+    border:1px solid rgba(255,255,255,.15);
+    padding: clamp(14px, 2.8vw, 18px) clamp(16px, 3vw, 22px);
+    font-size: clamp(16px, 2.6vw, 20px);
+    font-weight:700; text-align:center;
+    cursor:pointer; transition: transform .12s ease, box-shadow .12s ease, opacity .15s ease;
+    box-shadow: var(--shadow);
+    user-select:none;
+  }
+  .btn:active{ transform: translateY(1px) scale(.99) }
+
+  /* أزرار ببالِت متناقضة (لون خلفية ضد لون النص) */
+  .btn-landing{ background:#ffe3ef; color:#151515 }
+  .btn1{ background:var(--btn1); color:var(--btn1-text) }
+  .btn2{ background:var(--btn2); color:var(--btn2-text) }
+  .btn3{ background:var(--btn3); color:var(--btn3-text) }
+  .btn4{ background:var(--btn4); color:var(--btn4-text) }
+
+  .btn:hover{ box-shadow: 0 6px 20px rgba(0,0,0,.45) }
+
+  .hidden{ display:none !important }
+
+  /* مودال */
+  .modal{
+    position: fixed; inset:0; display:none; place-items:center;
+    padding:22px; z-index:50; background: var(--overlay);
+    animation: fade .18s ease;
+  }
+  @keyframes fade { from{opacity:0} to{opacity:1} }
+  .modal.open{ display:grid }
+  .modal-card{
+    width:min(720px, 100%); max-height:85svh; overflow:auto;
+    background: rgba(10,10,14,.92);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius: calc(var(--radius) + 6px);
+    box-shadow: var(--shadow);
+    padding: clamp(18px, 3vw, 26px);
+  }
+  .modal h3{ font-size: clamp(20px, 3.2vw, 26px) }
+  .muted{ opacity:.9; font-size:clamp(14px,2.2vw,16px) }
+
+  .pill{
+    display:inline-block; padding:.25em .7em; border-radius:999px;
+    background: rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.18); font-weight:700
+  }
+
+  .kpi{
+    display:flex; align-items:center; justify-content:center;
+    gap:14px; margin:12px 0 4px;
+  }
+  .kpi-number{
+    font-size: clamp(36px, 10vw, 72px);
+    font-weight: 800; letter-spacing: .5px;
+  }
+
+  .subtle{
+    opacity:.85; font-weight:600; margin-top:4px; text-align:center
+  }
+
+  .songs{
+    display:grid; gap:10px; grid-template-columns:1fr; margin-top:8px
+  }
+  .songs .btn{ font-weight:800 }
+
+  .close-row{ margin-top:16px; display:flex; justify-content:center }
+  .btn-close{
+    background:#ffffff; color:#141414; font-weight:800; border-radius:999px;
+    padding:10px 18px; border:none; cursor:pointer
+  }
+
+  .note{ font-size:14px; opacity:.8; margin-top:10px }
+</style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- صفحة البداية -->
+    <section id="landing" class="panel center">
+      <h1>أعمال إيد درشك 💘</h1>
+      <p class="muted"></p>
+      <div class="spacer"></div>
+      <button id="startBtn" class="btn btn-landing"> دوسي علشان تشوفي درشك عاملك اييه</button>
+    </section>
+
+    <!-- الصفحة الرئيسية -->
+    <section id="app" class="panel hidden">
+      <h2 style="margin-bottom:.2em">اهلا يا حَبوبتي 🫶🏻</h2>
+      <p class="muted">    </p>
+      <div class="spacer"></div>
+
+      <div class="grid">
+        <button class="btn btn1" data-open="modal-start">البدايه</button>
+        <button class="btn btn2" data-open="modal-love">بدايه الحُب</button>
+        <button class="btn btn3" data-open="modal-songs">ادخلي برجلك اليمين😉</button>
+        <button class="btn btn4" data-open="modal-letter">من قلبي ل قلبي</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- مودال: البدايه -->
+  <div id="modal-start" class="modal" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+    <div class="modal-card">
+      <h3 id="startTitle">19/2/2025 إلى <span class="pill">∞</span></h3>
+      <p class="muted" style="margin-top:10px">
+         بداية كلامنا وبداية دخول أجمل وأنضف الشخصيات في حياتي 🫶🏻
+      </p>
+      <div class="close-row"><button class="btn-close" data-close>إغلاق</button></div>
+    </div>
+  </div>
+
+  <!-- مودال: بدايه الحُب (عداد أيام) -->
+  <div id="modal-love" class="modal" role="dialog" aria-modal="true" aria-labelledby="loveTitle">
+    <div class="modal-card">
+      <h3 id="loveTitle">بداية الحُب</h3>
+      <p class="muted">عداد الأيام من 17/7/2025 — يُحدَّث تلقائيًا كل 24 ساعة.</p>
+
+      <div class="kpi">
+        <span class="kpi-number" id="daysOnly">—</span>
+        <span class="pill">يوم</span>
+      </div>
+      <p id="daysText" class="subtle">حبينا بعض <strong>—</strong> يوم</p>
+
+      <div class="note"></div>
+      <div class="close-row"><button class="btn-close" data-close>إغلاق</button></div>
+    </div>
+  </div>
+
+  <!-- مودال: الأغاني -->
+  <div id="modal-songs" class="modal" role="dialog" aria-modal="true" aria-labelledby="songsTitle">
+    <div class="modal-card">
+      <h3 id="songsTitle">كل كلمة هنا من قلبي فعلًا… حقيقة 💗</h3>
+
+      <div class="songs">
+        <button class="btn btn1" data-song="aseebak">اسيبك؟؟؟؟؟</button>
+        <button class="btn btn2" data-song="enty-eih">انتِ ايه؟</button>
+        <button class="btn btn4" data-song="haqiqah">حقيقه</button>
+        <button class="btn btn4" data-song="SONG">انت جلبي😉</button>
+      </div>
+
+      <p class="note">
+        
+      </p>
+
+      <div class="close-row"><button class="btn-close" data-close>إغلاق</button></div>
+    </div>
+  </div>
+
+  <!-- مودال: الرسالة -->
+  <div id="modal-letter" class="modal" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+    <div class="modal-card">
+      <h3 id="letterTitle">من قلبي لِقلبِي ♥</h3>
+      <p style="white-space: pre-line; margin-top:8px">
+
+
+
+
+
+     مش عارف ابدا منين بس حقيقي يبنتي انتي جيتي شقلبتيني
+وغيرتي حياتي ١٨٠ 
+درجه مبقتش شايف حياتي من غيرك وجودك بقي شي اساسي في
+ حياتي حُبك بالنسبالي رزق من ربنا وبدعي من ربنا يباركلي
+  فيه ويزوده ويخليكي ليا وجنبي دايماً وفي حياتي انا عارف اني 
+  زعلتك جامد اخر مره بس بصالحك اهو ومش عايزك تبقي
+   شايله من درشك اي حاجه درشك بيحبك اوي و انتي فعلا غاليه 
+   عنده اوي وانا بحبك ومستحيل افرط فيكي ولا اخسرك
+    يحبوبتي متزعليش مني يحبوبتي لو كنت زعتلك وانا بحبك جداً
+     يا حبيبتي ♥♥انت اغلي ما ليا ومعرفش أعيش منغيرك انت عارفه انت عندي 
+     غاليه قد أي وانا بحبك  وعارفه انا أصلا النزول
+      عموما تقيل علي قلبي بس اني انزل واكون 
+      جاي عشان اشوفك  دا لوحدو ممكن يهون عليا
+       المشوار كلو أصلا وبكون مروح مبسوط ربنا يخليكي ليا يا حبوبتي 
+       .وميحرمنيش منك ويجمعنا بيت 
+        واحد يا ام عياليييييي (ام صاااااالح😉)
+
+
+
+
+
+
+
+
+
+
+
+      </p>
+      <div class="close-row"><button class="btn-close" data-close>إغلاق</button></div>
+    </div>
+  </div>
+
+  <!-- عنصر صوت واحد نبدّل مصدره -->
+  <audio id="player" preload="none"></audio>
+
+<script>
+  // ===== التنقّل من صفحة "دوسي" إلى الصفحة الرئيسية =====
+  const landing = document.getElementById('landing');
+  const app = document.getElementById('app');
+  document.getElementById('startBtn').addEventListener('click', () => {
+    landing.classList.add('hidden');
+    app.classList.remove('hidden');
+    // توقف أي صوت احتياطًا
+    stopAudio();
+  });
+
+  // ===== فتح/غلق المودالات =====
+  const openers = document.querySelectorAll('[data-open]');
+  const closers = document.querySelectorAll('[data-close]');
+  openers.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = btn.getAttribute('data-open');
+      document.getElementById(id).classList.add('open');
+    });
+  });
+  closers.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      btn.closest('.modal').classList.remove('open');
+      stopAudio();
+    });
+  });
+  // اغلاق عند الضغط على الخلفية المعتمة
+  document.querySelectorAll('.modal').forEach(m=>{
+    m.addEventListener('click', (e)=>{
+      if(e.target === m){
+        m.classList.remove('open');
+        stopAudio();
+      }
+    })
+  });
+
+  // ===== عداد الأيام من 17/7/2025 =====
+  const startDate = new Date(2025, 6, 17); // ملاحظة: الشهور 0-11، 6 = يوليو
+  const daysOnlyEl = document.getElementById('daysOnly');
+  const daysTextEl = document.getElementById('daysText');
+
+  function daysSinceStart(now = new Date()){
+    // نحسب عند منتصف الليل المحلي
+    const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const startMid = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+    const diff = todayMid - startMid;
+    return Math.max(0, Math.floor(diff / (1000*60*60*24)));
+  }
+
+  function renderDays(){
+    const d = daysSinceStart();
+    daysOnlyEl.textContent = d;
+    daysTextEl.innerHTML = `حبينا بعض <strong>${d}</strong> يوم`;
+  }
+  renderDays();
+
+  // تحديث تلقائي كل 24 ساعة عند منتصف الليل
+  function scheduleMidnightUpdate(){
+    const now = new Date();
+    const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1, 0,0,0,0);
+    const ms = nextMidnight - now;
+    setTimeout(()=>{
+      renderDays();
+      setInterval(renderDays, 24*60*60*1000);
+    }, ms);
+  }
+  scheduleMidnightUpdate();
+
+  // ===== تشغيل الأغاني =====
+  const player = document.getElementById('player');
+
+  // عيّني روابط MP3 هنا 👇 (استبدلي الروابط الوهمية بروابط مباشرة لملفات صوتية)
+
+  
+ const SONGS = {
+    aseebak: "AS.MP3",
+    "enty-eih": "ANTA.MP3",
+    haqiqah: "حقيقه.mp3",
+    SONG: "SONG.MP3"   // ← هنا اسم ملف الأغنية اللي انت ضايفه
+};
+
+
+  function playSong(key){
+    const src = SONGS[key];
+    if(!src){ alert("حدّدي رابط الأغنية في الكود أولاً ✨"); return; }
+    if(player.src !== src) player.src = src;
+    player.currentTime = 0;
+    player.play().catch(()=>{}); // لو المتصفح شدد، الضغط على الزر يعتبر Gesture
+  }
+  function stopAudio(){
+    player.pause();
+    player.currentTime = 0;
+    // لو حابة توقفي التحميل كمان:
+    // player.removeAttribute('src'); player.load();
+  }
+
+  document.querySelectorAll('[data-song]').forEach(btn=>{
+    btn.addEventListener('click', ()=> playSong(btn.getAttribute('data-song')));
+  });
+
+  // إيقاف الصوت عند مغادرة/إخفاء المودال أو تغيير الصفحة
+  document.addEventListener('visibilitychange', ()=>{ if(document.hidden) stopAudio(); });
+  window.addEventListener('beforeunload', stopAudio);
+</script>
+</body>
+</html>
